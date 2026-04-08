@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIBLIOTECA DUOC - SYS v1.1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanline"></div>
+    <div class="wrapper">
+        <header>
+            <h1>&gt; BIBLIOTECA_DUOC_OS v1.1</h1>
+            <p>GESTION DE INVENTARIO Y REGISTRO DE PRESTAMOS</p>
+            <hr>
+        </header>
+
+        <main>
+            <section class="control-panel">
+                <h2>&gt; TERMINAL_ENTRADA</h2>
+                <form id="libro-form">
+                    <input type="hidden" id="libro-id">
+                    <div class="form-group">
+                        <label>ISBN:</label>
+                        <input type="text" id="isbn" required placeholder="978...">
+                    </div>
+                    <div class="form-group">
+                        <label>TITULO:</label>
+                        <input type="text" id="titulo" required placeholder="NOMBRE LIBRO">
+                    </div>
+                    <div class="form-group">
+                        <label>AUTOR:</label>
+                        <input type="text" id="autor" required placeholder="AUTOR">
+                    </div>
+                    <div class="form-group">
+                        <label>EDITORIAL:</label>
+                        <input type="text" id="editorial" placeholder="EDITORIAL">
+                    </div>
+                    <div class="form-group">
+                        <label>AÑO_PUB:</label>
+                        <input type="number" id="fechaPublicacion" required placeholder="YYYY">
+                    </div>
+                    <div class="actions">
+                        <button type="submit" id="btn-save">[GUARDAR_REGISTRO]</button>
+                        <button type="button" id="btn-clear" class="btn-danger">[CANCELAR]</button>
+                    </div>
+                </form>
+                <div id="status-display">&gt; SISTEMA LISTO...</div>
+            </section>
+
+            <section class="display-panel">
+                <div class="sub-panel">
+                    <h2>&gt; DB_INVENTARIO_LIBROS</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>TITULO</th>
+                                    <th>AUTOR</th>
+                                    <th>ACCIONES</th>
+                                </tr>
+                            </thead>
+                            <tbody id="libros-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="sub-panel">
+                    <h2>&gt; LOG_PRESTAMOS_ACTIVOS</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID_P</th>
+                                    <th>ID_LIB</th>
+                                    <th>SOLICITANTE</th>
+                                    <th>FECHA_SOL</th>
+                                    <th>DIAS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="prestamos-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="summary">
+                        <span id="total-libros">&gt; LIBROS: 0</span> | 
+                        <span id="total-prestamos">&gt; PRESTAMOS: 0</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
